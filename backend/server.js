@@ -2,6 +2,7 @@ const express = require("express");
 const multer = require("multer");
 const path = require("path");
 const fs = require("fs");
+const os = require("os");
 
 const {
     analyzeResumeWithPython
@@ -67,7 +68,9 @@ app.post("/api/job-description", (req, res) => {
 });
 
 // Upload directory
-const uploadDir = path.join(__dirname, "uploads");
+const uploadDir = process.env.NODE_ENV === "production"
+    ? path.join(os.tmpdir(), "resume-analyzer-uploads")
+    : path.join(__dirname, "uploads");
 fs.mkdirSync(uploadDir, { recursive: true });
 
 // File storage
